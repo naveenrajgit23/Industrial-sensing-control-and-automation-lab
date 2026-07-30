@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPRIET — Lab Usage Tracker | Industrial Sensing, Control & Automation</title>
+  <meta name="description" content="KPRIET Industrial Sensing, Control & Automation Lab — Machine usage and outcome tracking system." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="is-lab.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ HEADER ═══ -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="college-logo">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="38" height="38" rx="8" fill="#003566"/>
+          <path d="M8 28V14L19 8L30 14V28H23V21H15V28H8Z" fill="#FFC300"/>
+          <rect x="16" y="22" width="6" height="6" rx="1" fill="#003566"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <span class="college-name">KPRIET</span>
+        <span class="lab-name">Industrial Sensing, Control &amp; Automation Lab</span>
+      </div>
+    </div>
+    <!-- Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="step-indicators">
+      <div class="step-dot active" id="dot1"><span>1</span><label>Details</label></div>
+      <div class="step-connector"></div>
+      <div class="step-dot" id="dot2"><span>2</span><label>Usage</label></div>
+      <div class="step-connector"></div>
+      <div class="step-dot" id="dot3"><span>3</span><label>Outcome</label></div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════ APP WRAPPER ═══ -->
+  <main class="app-wrapper">
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  PAGE 1 — User Details & Resource Selection           ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <section class="page active" id="page1">
+
+      <!-- Section 1: User Details -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <h2 class="section-title">User Details</h2>
+            <p class="section-sub">Enter your information below</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="studentName">Full Name <span class="req">*</span></label>
+            <input class="field-input" type="text" id="studentName" placeholder="e.g. Arun Kumar S" autocomplete="name" />
+            <span class="field-error" id="err-studentName"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rollNumber">Roll Number <span class="req">*</span></label>
+            <input class="field-input" type="text" id="rollNumber" placeholder="e.g. 22ME045" autocomplete="off" />
+            <span class="field-error" id="err-rollNumber"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="phoneNumber">Phone Number <span class="req">*</span></label>
+            <input class="field-input" type="tel" id="phoneNumber" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" />
+            <span class="field-error" id="err-phoneNumber"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="dateOfUsage">Date of Usage</label>
+            <input class="field-input readonly-field" type="text" id="dateOfUsage" readonly />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Resource Selection -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div>
+            <h2 class="section-title">Select Resource / Machine</h2>
+            <p class="section-sub">Tap the resource you are using <span class="req">*</span></p>
+          </div>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid">
+
+          <!-- AUTOMATION COMPONENTS -->
+          <div class="resource-card" data-resource="AUTOMATION COMPONENTS" id="res-auto">
+            <div class="resource-icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                <circle cx="16" cy="20" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="32" cy="20" r="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M13 28h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 32v3M28 32v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="resource-label">Automation Components</span>
+            <div class="manual-entry-wrap" id="manual-auto" style="display:none;">
+              <input class="manual-input" type="text" placeholder="Specify component..." id="manual-auto-input" />
+            </div>
+          </div>
+
+          <!-- COMPLEMENTARY SUPPLY OF PLCs -->
+          <div class="resource-card" data-resource="COMPLEMENTARY SUPPLY OF PLCs FROM SYSTEM" id="res-plc">
+            <div class="resource-icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                <rect x="14" y="14" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2" fill="none"/>
+                <rect x="26" y="14" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2" fill="none"/>
+                <rect x="14" y="26" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2" fill="none"/>
+                <rect x="26" y="26" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <span class="resource-label">Complementary Supply of PLCs from System</span>
+            <div class="manual-entry-wrap" id="manual-plc" style="display:none;">
+              <input class="manual-input" type="text" placeholder="Specify PLC model..." id="manual-plc-input" />
+            </div>
+          </div>
+
+          <!-- DRIVES & MOTION CONTROL -->
+          <div class="resource-card" data-resource="DRIVES & MOTION CONTROL COMPONENTS" id="res-drive">
+            <div class="resource-icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M24 10v4M24 34v4M10 24h4M34 24h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14.93 14.93l2.83 2.83M30.24 30.24l2.83 2.83M30.24 17.76l2.83-2.83M14.93 33.07l2.83-2.83" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="resource-label">Drives &amp; Motion Control Components</span>
+            <div class="manual-entry-wrap" id="manual-drive" style="display:none;">
+              <input class="manual-input" type="text" placeholder="Specify drive/motor..." id="manual-drive-input" />
+            </div>
+          </div>
+
+          <!-- TOOLS -->
+          <div class="resource-card" data-resource="TOOLS" id="res-tools">
+            <div class="resource-icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 8c0 0 4 4 4 8s-4 8-4 8l-18 18-6-6L24 18c0 0-4-4 4-10z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+                <path d="M10 38l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="resource-label">Tools</span>
+            <div class="manual-entry-wrap" id="manual-tools" style="display:none;">
+              <input class="manual-input" type="text" placeholder="Specify tool name..." id="manual-tools-input" />
+            </div>
+          </div>
+
+          <!-- PANEL COMPONENTS WIRING -->
+          <div class="resource-card" data-resource="PANEL COMPONENTS WIRING" id="res-panel">
+            <div class="resource-icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="8" width="36" height="32" rx="3" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                <circle cx="14" cy="18" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                <circle cx="14" cy="30" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M20 18h16M20 30h16M20 24h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="resource-label">Panel Components Wiring</span>
+            <div class="manual-entry-wrap" id="manual-panel" style="display:none;">
+              <input class="manual-input" type="text" placeholder="Specify panel component..." id="manual-panel-input" />
+            </div>
+          </div>
+
+        </div>
+        <span class="field-error" id="err-resource"></span>
+      </div>
+
+      <div class="btn-row">
+        <div></div>
+        <button class="btn btn-primary" id="nextBtn1" onclick="goToPage2()">
+          Next
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  PAGE 2 — Usage Details & Revenue                     ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <section class="page" id="page2">
+
+      <!-- Section 1: Usage Details -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <h2 class="section-title">Usage Details</h2>
+            <p class="section-sub">Tell us how you're using the resource</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group full-width">
+            <label class="field-label" for="purposeOfUsage">Purpose of Usage <span class="req">*</span></label>
+            <textarea class="field-input field-textarea" id="purposeOfUsage" placeholder="Describe what you are doing with this resource / machine..." rows="3"></textarea>
+            <span class="field-error" id="err-purposeOfUsage"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="startTime">Start Time</label>
+            <input class="field-input" type="time" id="startTime" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="usageDuration">
+              How much time the machine will be used (estimated duration)
+              <span class="req">*</span>
+            </label>
+            <div class="duration-input-wrap">
+              <input class="field-input duration-field" type="number" id="usageDuration" placeholder="e.g. 30" min="1" max="999" inputmode="numeric" />
+              <span class="duration-unit">minutes</span>
+            </div>
+            <span class="field-error" id="err-usageDuration"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Revenue -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon revenue-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <h2 class="section-title">Value Generated</h2>
+            <p class="section-sub">Estimated revenue/value created using this resource</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group full-width">
+            <label class="field-label" for="revenueGenerated">Revenue Generated using the machine</label>
+            <div class="revenue-input-wrap">
+              <span class="currency-symbol">₹</span>
+              <input class="field-input revenue-field" type="number" id="revenueGenerated" placeholder="0" min="0" inputmode="numeric" />
+            </div>
+            <span class="field-hint">e.g. ₹1500 value generated</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goToPage1()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back
+        </button>
+        <button class="btn btn-primary" id="nextBtn2" onclick="goToPage3()">
+          Next
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  PAGE 3 — Benefit & Submit                            ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <section class="page" id="page3">
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h2 class="section-title">Benefit &amp; Outcome</h2>
+            <p class="section-sub">Final step — technician sign-off</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group full-width">
+            <label class="field-label" for="technicianName">Technician / In-charge Name</label>
+            <input class="field-input" type="text" id="technicianName" placeholder="e.g. Dr. S. Raja" autocomplete="name" />
+          </div>
+
+          <div class="field-group full-width">
+            <label class="field-label" for="studentsCount">Number of Students Benefited</label>
+            <input class="field-input" type="number" id="studentsCount" placeholder="e.g. 25" min="1" inputmode="numeric" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Preview -->
+      <div class="summary-card" id="summaryCard">
+        <h3 class="summary-heading">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          Review Your Submission
+        </h3>
+        <div class="summary-grid" id="summaryGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goToPage2()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back
+        </button>
+        <button class="btn btn-submit" id="submitBtn" onclick="submitForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Submit
+        </button>
+      </div>
+    </section>
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  SUCCESS SCREEN                                       ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <section class="page" id="pageSuccess">
+      <div class="success-container">
+        <div class="success-animation">
+          <div class="success-ring"></div>
+          <svg class="success-check" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="26" cy="26" r="25" stroke="#003566" stroke-width="2"/>
+            <path class="check-path" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke="#003566" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="success-title">Submission Successful!</h2>
+        <p class="success-subtitle">Your machine usage has been recorded in the lab database.</p>
+        <div class="success-details" id="successDetails"></div>
+        <button class="btn btn-primary" onclick="resetForm()" style="margin-top:2rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          New Entry
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <span>KPRIET — Industrial Sensing, Control &amp; Automation Lab</span>
+    <span class="footer-dot">·</span>
+    <span>Machine Usage Tracker</span>
+  </footer>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>Submitting your data...</p>
+  </div>
+
+  <script src="is-lab.js"></script>
+</body>
+</html>
